@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swedaj Deshmukh — Full-Stack Software Engineer</title>
+<meta name="description" content="Portfolio of Swedaj Deshmukh, Full-Stack Software Engineer building enterprise SaaS platforms.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F7F5;
+    --surface: #FFFFFF;
+    --surface-2: #EFF1EE;
+    --ink: #12181A;
+    --ink-soft: #4C5A57;
+    --ink-faint: #8A9793;
+    --line: #DDE3DF;
+    --accent: #2A6B63;
+    --accent-soft: #E4EEEC;
+    --accent-warm: #A9752F;
+    --shadow: rgba(18, 24, 26, 0.06);
+    --radius: 3px;
+    --dot-live: #3C8F6E;
+  }
+
+  html[data-theme="dark"] {
+    --bg: #0C1210;
+    --surface: #121917;
+    --surface-2: #17201D;
+    --ink: #E9EEEC;
+    --ink-soft: #9FADA8;
+    --ink-faint: #62716C;
+    --line: #24302B;
+    --accent: #6BC4B6;
+    --accent-soft: #17302B;
+    --accent-warm: #D8A85C;
+    --shadow: rgba(0, 0, 0, 0.35);
+    --dot-live: #6BC4B6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.35s ease, color 0.35s ease;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .display {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  img, svg { display: block; max-width: 100%; }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ---------- Eyebrow labels ---------- */
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 22px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    transition: background 0.35s ease, border-color 0.35s ease;
+  }
+  .nav {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 32px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .logo .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--dot-live);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .nav-links {
+    display: flex;
+    gap: 34px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    position: relative;
+    padding: 6px 0;
+    transition: color 0.2s ease;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 0; height: 1.5px;
+    background: var(--accent);
+    transition: width 0.25s ease;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .icon-link {
+    width: 34px; height: 34px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--ink-soft);
+    transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+  .icon-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .theme-toggle {
+    width: 34px; height: 34px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: none;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  .theme-toggle svg { width: 16px; height: 16px; }
+  .theme-toggle .moon { display: none; }
+  html[data-theme="dark"] .theme-toggle .sun { display: none; }
+  html[data-theme="dark"] .theme-toggle .moon { display: block; }
+
+  .nav-toggle { display: none; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    padding: 168px 0 110px;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .hero-title {
+    font-size: 46px;
+    line-height: 1.12;
+    margin-bottom: 6px;
+  }
+  .hero-role {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--accent);
+    margin-bottom: 22px;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .hero-desc {
+    font-size: 16.5px;
+    color: var(--ink-soft);
+    max-width: 480px;
+    margin-bottom: 34px;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .hero-panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    box-shadow: 0 20px 50px var(--shadow);
+    overflow: hidden;
+  }
+  .hero-panel-head {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface-2);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+  }
+  .hero-panel-body { padding: 6px 20px; }
+  .hero-fact {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-fact:last-child { border-bottom: none; }
+  .hero-fact .k {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+  }
+  .hero-fact .v {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: var(--radius);
+    transition: all 0.22s ease;
+    border: 1px solid transparent;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  html[data-theme="dark"] .btn-primary { background: var(--accent); color: #0C1210; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 24px var(--shadow); }
+  .btn-outline {
+    border-color: var(--line);
+    color: var(--ink);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ---------- Section basics ---------- */
+  section { padding: 110px 0; border-top: 1px solid var(--line); }
+  .section-head { margin-bottom: 52px; max-width: 620px; }
+  .section-head h2 { font-size: 32px; }
+
+  /* ---------- About ---------- */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 64px;
+  }
+  .about-text p {
+    font-size: 16.5px;
+    color: var(--ink-soft);
+    margin-bottom: 18px;
+    max-width: 520px;
+  }
+  .about-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  .fact-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .fact-row .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-faint);
+    letter-spacing: 0.04em;
+  }
+  .fact-row .value {
+    font-size: 14.5px;
+    font-weight: 500;
+    text-align: right;
+  }
+
+  /* ---------- Projects ---------- */
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 44px var(--shadow);
+    border-color: var(--accent);
+  }
+  .project-thumb {
+    height: 168px;
+    background:
+      linear-gradient(135deg, var(--surface-2) 25%, transparent 25%) -8px 0/16px 16px,
+      linear-gradient(225deg, var(--surface-2) 25%, transparent 25%) -8px 0/16px 16px,
+      linear-gradient(315deg, var(--surface-2) 25%, transparent 25%) 0 0/16px 16px,
+      linear-gradient(45deg, var(--surface-2) 25%, var(--bg) 25%) 0 0/16px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--line);
+  }
+  .project-thumb span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-faint);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 5px 10px;
+    border-radius: var(--radius);
+    letter-spacing: 0.04em;
+  }
+  .project-body { padding: 22px 22px 24px; }
+  .project-body h3 { font-size: 18px; margin-bottom: 8px; }
+  .project-body p { font-size: 14.5px; color: var(--ink-soft); margin-bottom: 16px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 4px 9px;
+    border-radius: 3px;
+  }
+  .project-links { display: flex; gap: 18px; }
+  .project-links a {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    display: flex; align-items: center; gap: 5px;
+    transition: color 0.2s ease;
+  }
+  .project-links a:hover { color: var(--accent); }
+
+  /* ---------- Skills ---------- */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+  .skill-group .eyebrow { margin-bottom: 20px; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 9px; }
+  .pill {
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    color: var(--ink-soft);
+    transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+  .pill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  /* ---------- Experience ---------- */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 5px; top: 6px; bottom: 6px;
+    width: 1px;
+    background: var(--line);
+  }
+  .tl-item {
+    position: relative;
+    padding-bottom: 52px;
+  }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -32px; top: 5px;
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+  }
+  .tl-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .tl-head h3 { font-size: 19px; }
+  .tl-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-faint);
+    letter-spacing: 0.03em;
+  }
+  .tl-company {
+    font-size: 14px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+  .tl-item ul { list-style: none; max-width: 640px; }
+  .tl-item li {
+    font-size: 15px;
+    color: var(--ink-soft);
+    padding-left: 18px;
+    position: relative;
+    margin-bottom: 9px;
+  }
+  .tl-item li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--ink-faint);
+  }
+
+  /* ---------- Achievement ---------- */
+  .achievement {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 44px;
+    padding: 18px 22px;
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--accent-warm);
+    border-radius: var(--radius);
+    background: var(--surface);
+    max-width: 640px;
+  }
+  .achievement .badge-icon {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--accent-warm) 16%, transparent);
+    color: var(--accent-warm);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .achievement .badge-icon svg { width: 18px; height: 18px; }
+  .achievement h4 { font-size: 15px; margin-bottom: 2px; }
+  .achievement p { font-size: 13px; color: var(--ink-faint); font-family: 'JetBrains Mono', monospace; }
+
+  /* ---------- Contact ---------- */
+  .contact {
+    text-align: center;
+  }
+  .contact .eyebrow { justify-content: center; }
+  .contact .eyebrow::before { display: none; }
+  .contact h2 {
+    font-size: 40px;
+    max-width: 620px;
+    margin: 0 auto 18px;
+  }
+  .contact p.sub {
+    color: var(--ink-soft);
+    max-width: 460px;
+    margin: 0 auto 40px;
+    font-size: 16px;
+  }
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 44px;
+  }
+  .contact-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .contact-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .contact-card .ic { color: var(--accent); display: flex; }
+  .contact-card .ic svg { width: 17px; height: 17px; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 28px 0;
+  }
+  .footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--ink-faint);
+  }
+  .footer-row .mono { font-size: 12px; }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding-top: 140px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .project-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; gap: 32px; }
+    .nav-links { display: none; }
+    .hero-title { font-size: 34px; }
+  }
+  @media (max-width: 560px) {
+    .wrap, .nav { padding-left: 20px; padding-right: 20px; }
+    section { padding: 76px 0; }
+    .hero { padding: 120px 0 64px; }
+    .footer-row { flex-direction: column; gap: 6px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a href="#home" class="logo"><span class="dot"></span>Swedaj Deshmukh</a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="icon-link" href="https://github.com/swedajD" target="_blank" rel="noopener" aria-label="GitHub profile" title="GitHub">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+      </a>
+      <a class="icon-link" href="https://www.linkedin.com/in/swedaj-deshmukh" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7.5 10.5v6M7.5 7.5v.01M12 16.5v-3.7c0-1.3 1-2.3 2.3-2.3s2.2 1 2.2 2.3v3.7"/></svg>
+      </a>
+      <a class="icon-link" href="Swedaj_Deshmukh_Resume.pdf" download aria-label="Download resume" title="Resume">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
+      </a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section id="home" style="padding-top:168px; border-top:none;">
+    <div class="wrap hero">
+      <div>
+        <p class="eyebrow">Full-Stack Software Engineer</p>
+        <h1 class="hero-title">Swedaj Deshmukh</h1>
+        <p class="hero-role">Building enterprise SaaS, one reliable service at a time.</p>
+        <p class="hero-desc">4+ years engineering scalable enterprise SaaS platforms — across frontend, backend, cloud infrastructure, and developer tooling. Focused on performance, security, and systems that hold up in production.</p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+      </div>
+
+      <div class="hero-panel reveal">
+        <div class="hero-panel-head">Quick facts</div>
+        <div class="hero-panel-body">
+          <div class="hero-fact"><span class="k">Role</span><span class="v">SDE 2, S&amp;P Global</span></div>
+          <div class="hero-fact"><span class="k">Stack</span><span class="v">.NET Core · React · AWS</span></div>
+          <div class="hero-fact"><span class="k">Based in</span><span class="v">Pune, India</span></div>
+          <div class="hero-fact"><span class="k">Experience</span><span class="v">4+ years</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">About</p>
+        <h2>Engineering for scale, quietly.</h2>
+      </div>
+      <div class="about-grid reveal">
+        <div class="about-text">
+          <p>I'm a full-stack software engineer with 4+ years of experience building and enhancing enterprise SaaS products using C#/.NET Core, React/TypeScript, microservices, REST APIs, and cloud technologies.</p>
+          <p>I've driven measurable performance work — improving UI load times by 30–50% — alongside scalable backend services, resolving technical debt and security vulnerabilities, and contributing to platform-wide engineering initiatives.</p>
+          <p>Currently an SDE2, working across frontend, backend, security, CI/CD, and developer infrastructure, including a GitHub migration and pipeline integration effort. Recipient of an Org-level Excellence Award (Q1 2025).</p>
+        </div>
+        <div class="about-facts">
+          <div class="fact-row"><span class="label mono">EXPERIENCE</span><span class="value">4+ years</span></div>
+          <div class="fact-row"><span class="label mono">FOCUS</span><span class="value">Full-stack · Enterprise SaaS</span></div>
+          <div class="fact-row"><span class="label mono">CURRENT</span><span class="value">Software Development Engineer 2</span></div>
+          <div class="fact-row"><span class="label mono">EDUCATION</span><span class="value">B.Tech, Walchand College of Engineering</span></div>
+          <div class="fact-row"><span class="label mono">BASED IN</span><span class="value">Pune, India</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Selected Work</p>
+        <h2>Featured Projects</h2>
+      </div>
+      <div class="project-grid reveal">
+
+        <div class="project-card">
+          <div class="project-thumb"><span>in progress</span></div>
+          <div class="project-body">
+            <h3>Reactivities</h3>
+            <p>A full-stack social events application built using ASP.NET Core Web API backend, Entity Framework Core, JWT authentication, and a React/TypeScript frontend.</p>
+            <div class="tag-row">
+              <span class="tag">.NET Core</span><span class="tag">EF Core</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">JWT</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/swedajD" target="_blank" rel="noopener">GitHub →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- <div class="project-card">
+          <div class="project-thumb"><span>project screenshot</span></div>
+          <div class="project-body">
+            <h3>Project Name</h3>
+            <p>Short project description goes here — what it does and the problem it solves.</p>
+            <div class="tag-row">
+              <span class="tag">C#</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span>
+            </div>
+            <div class="project-links">
+              <a href="#">GitHub →</a>
+              <a href="#">Case Study →</a>
+            </div>
+          </div>
+        </div> -->
+
+        <!-- <div class="project-card">
+          <div class="project-thumb"><span>project screenshot</span></div>
+          <div class="project-body">
+            <h3>Project Name</h3>
+            <p>Short project description goes here — what it does and the problem it solves.</p>
+            <div class="tag-row">
+              <span class="tag">Python</span><span class="tag">Databricks</span><span class="tag">AWS</span>
+            </div>
+            <div class="project-links">
+              <a href="#">GitHub →</a>
+              <a href="#">Live Demo →</a>
+            </div>
+          </div>
+        </div> -->
+
+        <!-- <div class="project-card">
+          <div class="project-thumb"><span>project screenshot</span></div>
+          <div class="project-body">
+            <h3>Project Name</h3>
+            <p>Short project description goes here — what it does and the problem it solves.</p>
+            <div class="tag-row">
+              <span class="tag">React</span><span class="tag">Microservices</span><span class="tag">OAuth</span>
+            </div>
+            <div class="project-links">
+              <a href="#">GitHub →</a>
+              <a href="#">Case Study →</a>
+            </div>
+          </div>
+        </div> -->
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Toolkit</p>
+        <h2>Skills</h2>
+      </div>
+      <div class="skills-grid reveal">
+        <div class="skill-group">
+          <p class="eyebrow">Languages</p>
+          <div class="pill-row">
+            <span class="pill">C#</span>
+            <span class="pill">TypeScript</span>
+            <span class="pill">JavaScript</span>
+            <span class="pill">SQL</span>
+            <span class="pill">Python</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <p class="eyebrow">Backend</p>
+          <div class="pill-row">
+            <span class="pill">.NET Core</span>
+            <span class="pill">ASP.NET Core</span>
+            <span class="pill">ASP.NET Web API</span>
+            <span class="pill">Entity Framework Core</span>
+            <span class="pill">Microservices</span>
+            <span class="pill">REST APIs</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <p class="eyebrow">Frontend</p>
+          <div class="pill-row">
+            <span class="pill">React.js</span>
+            <span class="pill">Redux</span>
+            <span class="pill">Micro-Frontends</span>
+            <span class="pill">HTML5</span>
+            <span class="pill">CSS3</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <p class="eyebrow">Data</p>
+          <div class="pill-row">
+            <span class="pill">PostgreSQL</span>
+            <span class="pill">MySQL</span>
+            <span class="pill">Databricks</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <p class="eyebrow">Cloud &amp; DevOps</p>
+          <div class="pill-row">
+            <span class="pill">AWS</span>
+            <span class="pill">Docker</span>
+            <span class="pill">Azure DevOps</span>
+            <span class="pill">Git</span>
+            <span class="pill">GitHub</span>
+            <span class="pill">CI/CD</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <p class="eyebrow">Security</p>
+          <div class="pill-row">
+            <span class="pill">OAuth 2.0</span>
+            <span class="pill">JWT</span>
+            <span class="pill">CSP</span>
+            <span class="pill">XSS Mitigation</span>
+            <span class="pill">Vulnerability Remediation</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <p class="eyebrow">Tools &amp; Practices</p>
+          <div class="pill-row">
+            <span class="pill">Swagger/OpenAPI</span>
+            <span class="pill">Postman</span>
+            <span class="pill">Unit Testing</span>
+            <span class="pill">Agile/Scrum</span>
+            <span class="pill">Code Reviews</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Career</p>
+        <h2>Experience</h2>
+      </div>
+      <div class="reveal">
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-head">
+              <h3>Software Development Engineer 2</h3>
+              <span class="tl-date mono">APR 2026 — PRESENT</span>
+            </div>
+            <p class="tl-company">S&amp;P Global</p>
+            <ul>
+              <li>Enhance enterprise SaaS applications using React and Python, with a primary focus on frontend development and additional backend contributions.</li>
+              <li>Drive migration of platform repositories from Azure DevOps to GitHub, including repository setup, migration activities, and Jenkins pipeline integration.</li>
+              <li>Perform repository security scans using GitHub tooling; identify exposed secrets and remediate them by moving sensitive credentials to secure Azure DevOps libraries.</li>
+              <li>Contribute to platform security, maintainability, and ongoing feature development through code reviews and technical improvements.</li>
+            </ul>
+          </div>
+          <div class="tl-item">
+            <div class="tl-head">
+              <h3>Software Development Engineer</h3>
+              <span class="tl-date mono">AUG 2022 — MAR 2026</span>
+            </div>
+            <p class="tl-company">S&amp;P Global</p>
+            <ul>
+              <li>Developed enterprise SaaS applications using C#, .NET Core, ASP.NET Core, Entity Framework Core, REST APIs, React, and TypeScript within a microservices and micro-frontend architecture.</li>
+              <li>Built and maintained .NET Core microservices and REST APIs, including legacy-module refactoring, transactional integrity, and global error handling.</li>
+              <li>Improved UI load times by 30–50% across enterprise SaaS modules by optimizing React/TypeScript component lifecycles, reducing redundant API calls, and improving client-side filtering, sorting, and search.</li>
+              <li>Owned quarterly data refresh operations, including execution, monitoring, schema changes, pipeline maintenance, and enhancement of Databricks jobs based on business requirements.</li>
+              <li>Resolved technical debt and security vulnerabilities across frontend and backend components, improving application security and maintainability.</li>
+              <li>Mentored junior engineers and contributed to code reviews and engineering practices.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="achievement">
+          <div class="badge-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z"/><path d="M8.2 13.5 7 21l5-2.5 5 2.5-1.2-7.5"/></svg>
+          </div>
+          <div>
+            <h4>Org-level Excellence Award</h4>
+            <p>Q1 2025 · S&amp;P Global</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap contact">
+      <p class="eyebrow">Get in touch</p>
+      <h2>Let's connect.</h2>
+      <p class="sub">Open to conversations about full-stack, backend, and platform engineering roles.</p>
+      <div class="contact-links">
+        <a class="contact-card" href="mailto:dswedaj@gmail.com">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          dswedaj@gmail.com
+        </a>
+        <a class="contact-card" href="https://www.linkedin.com/in/swedaj-deshmukh" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7.5 10.5v6M7.5 7.5v.01M12 16.5v-3.7c0-1.3 1-2.3 2.3-2.3s2.2 1 2.2 2.3v3.7"/></svg></span>
+          LinkedIn
+        </a>
+        <a class="contact-card" href="https://github.com/swedajD" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></span>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <span>© 2026 Swedaj Deshmukh</span>
+    <span class="mono">Built with .NET, React &amp; care</span>
+  </div>
+</footer>
+
+<script>
+  // Theme toggle (in-memory only, no storage)
+  const themeToggle = document.getElementById('themeToggle');
+  const root = document.documentElement;
+  themeToggle.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Smooth active nav link highlight not required; keep minimal.
+</script>
+
+</body>
+</html>
