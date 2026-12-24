@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Swedaj Deshmukh — Full-Stack Software Engineer</title>
-<meta name="description" content="Portfolio of Swedaj Deshmukh, Full-Stack Software Engineer building enterprise SaaS platforms.">
+<title>Swedaj Deshmukh — Software Development Engineer II</title>
+<meta name="description" content="Portfolio of Swedaj Deshmukh, Software Development Engineer II building enterprise SaaS applications with C#, .NET Core, React, TypeScript, and Python.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -226,7 +226,7 @@
   .hero-desc {
     font-size: 16.5px;
     color: var(--ink-soft);
-    max-width: 480px;
+    max-width: 500px;
     margin-bottom: 34px;
   }
   .hero-cta {
@@ -311,7 +311,7 @@
     font-size: 16.5px;
     color: var(--ink-soft);
     margin-bottom: 18px;
-    max-width: 520px;
+    max-width: 540px;
   }
   .about-facts {
     display: flex;
@@ -322,6 +322,7 @@
   .fact-row {
     display: flex;
     justify-content: space-between;
+    gap: 16px;
     padding: 16px 0;
     border-bottom: 1px solid var(--line);
   }
@@ -330,6 +331,7 @@
     font-size: 12px;
     color: var(--ink-faint);
     letter-spacing: 0.04em;
+    flex-shrink: 0;
   }
   .fact-row .value {
     font-size: 14.5px;
@@ -349,6 +351,10 @@
     border-radius: 6px;
     overflow: hidden;
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .project-card:only-child {
+    grid-column: 1 / -1;
+    max-width: 780px;
   }
   .project-card:hover {
     transform: translateY(-4px);
@@ -377,9 +383,26 @@
     border-radius: var(--radius);
     letter-spacing: 0.04em;
   }
-  .project-body { padding: 22px 22px 24px; }
-  .project-body h3 { font-size: 18px; margin-bottom: 8px; }
-  .project-body p { font-size: 14.5px; color: var(--ink-soft); margin-bottom: 16px; }
+  .project-body { padding: 24px 26px 26px; }
+  .project-body h3 { font-size: 20px; margin-bottom: 10px; }
+  .project-body p { font-size: 14.5px; color: var(--ink-soft); margin-bottom: 14px; }
+  .project-points {
+    list-style: none;
+    margin-bottom: 18px;
+  }
+  .project-points li {
+    font-size: 14px;
+    color: var(--ink-soft);
+    padding-left: 16px;
+    position: relative;
+    margin-bottom: 8px;
+  }
+  .project-points li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--ink-faint);
+  }
   .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
   .tag {
     font-family: 'JetBrains Mono', monospace;
@@ -467,15 +490,21 @@
     font-size: 14px;
     color: var(--accent);
     font-weight: 500;
-    margin-bottom: 14px;
+    margin-bottom: 4px;
   }
-  .tl-item ul { list-style: none; max-width: 640px; }
+  .tl-note {
+    font-size: 13.5px;
+    font-style: italic;
+    color: var(--ink-faint);
+    margin-bottom: 16px;
+  }
+  .tl-item ul { list-style: none; max-width: 720px; }
   .tl-item li {
     font-size: 15px;
     color: var(--ink-soft);
     padding-left: 18px;
     position: relative;
-    margin-bottom: 9px;
+    margin-bottom: 10px;
   }
   .tl-item li::before {
     content: '—';
@@ -495,7 +524,7 @@
     border-left: 2px solid var(--accent-warm);
     border-radius: var(--radius);
     background: var(--surface);
-    max-width: 640px;
+    max-width: 720px;
   }
   .achievement .badge-icon {
     width: 36px; height: 36px;
@@ -624,10 +653,10 @@
   <section id="home" style="padding-top:168px; border-top:none;">
     <div class="wrap hero">
       <div>
-        <p class="eyebrow">Full-Stack Software Engineer</p>
+        <p class="eyebrow">Software Development Engineer II</p>
         <h1 class="hero-title">Swedaj Deshmukh</h1>
         <p class="hero-role">Building enterprise SaaS, one reliable service at a time.</p>
-        <p class="hero-desc">4+ years engineering scalable enterprise SaaS platforms — across frontend, backend, cloud infrastructure, and developer tooling. Focused on performance, security, and systems that hold up in production.</p>
+        <p class="hero-desc">4.5+ years of experience building enterprise SaaS applications with C#, .NET Core, React, TypeScript, Python, and SQL — across REST APIs, microservices, data engineering operations, application security, cloud integrations, and CI/CD automation.</p>
         <div class="hero-cta">
           <a href="#projects" class="btn btn-primary">View Projects</a>
           <a href="#contact" class="btn btn-outline">Contact Me</a>
@@ -637,10 +666,10 @@
       <div class="hero-panel reveal">
         <div class="hero-panel-head">Quick facts</div>
         <div class="hero-panel-body">
-          <div class="hero-fact"><span class="k">Role</span><span class="v">SDE 2, S&amp;P Global</span></div>
-          <div class="hero-fact"><span class="k">Stack</span><span class="v">.NET Core · React · AWS</span></div>
+          <div class="hero-fact"><span class="k">Role</span><span class="v">SDE II, S&amp;P Global</span></div>
+          <div class="hero-fact"><span class="k">Stack</span><span class="v">.NET Core · React · Python · AWS</span></div>
           <div class="hero-fact"><span class="k">Based in</span><span class="v">Pune, India</span></div>
-          <div class="hero-fact"><span class="k">Experience</span><span class="v">4+ years</span></div>
+          <div class="hero-fact"><span class="k">Experience</span><span class="v">4.5+ years</span></div>
         </div>
       </div>
     </div>
@@ -655,15 +684,15 @@
       </div>
       <div class="about-grid reveal">
         <div class="about-text">
-          <p>I'm a full-stack software engineer with 4+ years of experience building and enhancing enterprise SaaS products using C#/.NET Core, React/TypeScript, microservices, REST APIs, and cloud technologies.</p>
-          <p>I've driven measurable performance work — improving UI load times by 30–50% — alongside scalable backend services, resolving technical debt and security vulnerabilities, and contributing to platform-wide engineering initiatives.</p>
-          <p>Currently an SDE2, working across frontend, backend, security, CI/CD, and developer infrastructure, including a GitHub migration and pipeline integration effort. Recipient of an Org-level Excellence Award (Q1 2025).</p>
+          <p>I'm a full-stack software developer with 4.5+ years of experience building enterprise SaaS applications using C#, .NET Core, React, TypeScript, Python, and SQL across REST APIs, microservices, and cloud integrations.</p>
+          <p>I've driven measurable performance improvements — including reducing API response times for datasets with millions of company records from ~3 seconds to under 1 second (over 65% faster) via server-side pagination and filtering with OFFSET and FETCH NEXT — alongside managing Databricks/Delta Lake data refresh pipelines.</p>
+          <p>Promoted to SDE II in April 2026 with ownership across product delivery, security remediation (GitHub Secret Scanning, Mend, Fortify SAST), repository migrations from Azure DevOps to GitHub, and Jenkins CI/CD deployment workflows to AWS. Recipient of an Org-level Excellence Award (Q1 2025).</p>
         </div>
         <div class="about-facts">
-          <div class="fact-row"><span class="label mono">EXPERIENCE</span><span class="value">4+ years</span></div>
+          <div class="fact-row"><span class="label mono">EXPERIENCE</span><span class="value">4.5+ years</span></div>
           <div class="fact-row"><span class="label mono">FOCUS</span><span class="value">Full-stack · Enterprise SaaS</span></div>
-          <div class="fact-row"><span class="label mono">CURRENT</span><span class="value">Software Development Engineer 2</span></div>
-          <div class="fact-row"><span class="label mono">EDUCATION</span><span class="value">B.Tech, Walchand College of Engineering</span></div>
+          <div class="fact-row"><span class="label mono">CURRENT</span><span class="value">Software Development Engineer II</span></div>
+          <div class="fact-row"><span class="label mono">EDUCATION</span><span class="value">B.Tech, Walchand College of Engineering (2018–2022)</span></div>
           <div class="fact-row"><span class="label mono">BASED IN</span><span class="value">Pune, India</span></div>
         </div>
       </div>
@@ -680,12 +709,18 @@
       <div class="project-grid reveal">
 
         <div class="project-card">
-          <div class="project-thumb"><span>in progress</span></div>
+          <div class="project-thumb"><span>RAG · pgvector · ASP.NET Core 10</span></div>
           <div class="project-body">
-            <h3>Reactivities</h3>
-            <p>A full-stack social events application built using ASP.NET Core Web API backend, Entity Framework Core, JWT authentication, and a React/TypeScript frontend.</p>
+            <h3>Private Document Chat (RAG)</h3>
+            <p>Multi-user document Q&amp;A application with per-user, per-chat data isolation, cookie authentication, document versioning, and verified citations.</p>
+            <ul class="project-points">
+              <li>Built and deployed a multi-user document Q&amp;A application with per-user, per-chat data isolation, cookie authentication, and document versioning.</li>
+              <li>Implemented a RAG pipeline with TXT, Markdown, and PDF ingestion, chunking, batch embeddings, and pgvector cosine-similarity retrieval.</li>
+              <li>Added server-side verification of cited quotes against retrieved text, returning "not found" when citations fail, with page-level references for PDFs.</li>
+              <li>Wrote xUnit integration tests covering tenant isolation, current-version retrieval, citation checks, and data deletion.</li>
+            </ul>
             <div class="tag-row">
-              <span class="tag">.NET Core</span><span class="tag">EF Core</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">JWT</span>
+              <span class="tag">ASP.NET Core 10</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span><span class="tag">pgvector</span><span class="tag">Gemini API</span><span class="tag">Docker</span><span class="tag">xUnit</span>
             </div>
             <div class="project-links">
               <a href="https://github.com/swedajD" target="_blank" rel="noopener">GitHub →</a>
@@ -755,9 +790,9 @@
           <div class="pill-row">
             <span class="pill">C#</span>
             <span class="pill">TypeScript</span>
-            <span class="pill">JavaScript</span>
-            <span class="pill">SQL</span>
             <span class="pill">Python</span>
+            <span class="pill">Scala</span>
+            <span class="pill">SQL</span>
           </div>
         </div>
         <div class="skill-group">
@@ -765,10 +800,11 @@
           <div class="pill-row">
             <span class="pill">.NET Core</span>
             <span class="pill">ASP.NET Core</span>
-            <span class="pill">ASP.NET Web API</span>
+            <span class="pill">Web API</span>
             <span class="pill">Entity Framework Core</span>
-            <span class="pill">Microservices</span>
             <span class="pill">REST APIs</span>
+            <span class="pill">Microservices</span>
+            <span class="pill">Layered Architecture</span>
           </div>
         </div>
         <div class="skill-group">
@@ -776,48 +812,96 @@
           <div class="pill-row">
             <span class="pill">React.js</span>
             <span class="pill">Redux</span>
-            <span class="pill">Micro-Frontends</span>
+            <span class="pill">React Context</span>
+            <span class="pill">Microfrontend Architecture</span>
+            <span class="pill">Highcharts</span>
+            <span class="pill">Vite</span>
+            <span class="pill">Tailwind CSS</span>
             <span class="pill">HTML5</span>
             <span class="pill">CSS3</span>
           </div>
         </div>
         <div class="skill-group">
-          <p class="eyebrow">Data</p>
+          <p class="eyebrow">Databases &amp; Data</p>
           <div class="pill-row">
             <span class="pill">PostgreSQL</span>
+            <span class="pill">pgvector</span>
             <span class="pill">MySQL</span>
             <span class="pill">Databricks</span>
+            <span class="pill">Apache Spark</span>
+            <span class="pill">Delta Lake</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <p class="eyebrow">Generative AI</p>
+          <div class="pill-row">
+            <span class="pill">Retrieval-Augmented Generation (RAG)</span>
+            <span class="pill">Vector Embeddings</span>
+            <span class="pill">Semantic Search</span>
+            <span class="pill">Gemini API</span>
+            <span class="pill">Structured LLM Output</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <p class="eyebrow">Algorithms &amp; Data Structures</p>
+          <div class="pill-row">
+            <span class="pill">Big O Notation</span>
+            <span class="pill">Arrays</span>
+            <span class="pill">Hash Tables</span>
+            <span class="pill">Linked Lists</span>
+            <span class="pill">Stacks</span>
+            <span class="pill">Queues</span>
+            <span class="pill">Trees</span>
+            <span class="pill">Tries</span>
+            <span class="pill">Graphs</span>
+            <span class="pill">Sorting</span>
+            <span class="pill">Searching</span>
+            <span class="pill">Recursion</span>
+            <span class="pill">BFS/DFS</span>
           </div>
         </div>
         <div class="skill-group">
           <p class="eyebrow">Cloud &amp; DevOps</p>
           <div class="pill-row">
-            <span class="pill">AWS</span>
+            <span class="pill">AWS S3</span>
+            <span class="pill">Lambda</span>
+            <span class="pill">Step Functions</span>
             <span class="pill">Docker</span>
+            <span class="pill">Docker Compose</span>
+            <span class="pill">Jenkins</span>
+            <span class="pill">Ansible</span>
+            <span class="pill">Nexus</span>
             <span class="pill">Azure DevOps</span>
             <span class="pill">Git</span>
             <span class="pill">GitHub</span>
-            <span class="pill">CI/CD</span>
           </div>
         </div>
         <div class="skill-group">
-          <p class="eyebrow">Security</p>
+          <p class="eyebrow">AI-Assisted Development</p>
           <div class="pill-row">
-            <span class="pill">OAuth 2.0</span>
+            <span class="pill">GitHub Copilot</span>
+            <span class="pill">Claude</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <p class="eyebrow">Security &amp; Engineering</p>
+          <div class="pill-row">
+            <span class="pill">Okta</span>
             <span class="pill">JWT</span>
-            <span class="pill">CSP</span>
-            <span class="pill">XSS Mitigation</span>
-            <span class="pill">Vulnerability Remediation</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <p class="eyebrow">Tools &amp; Practices</p>
-          <div class="pill-row">
-            <span class="pill">Swagger/OpenAPI</span>
+            <span class="pill">Cookie Authentication</span>
+            <span class="pill">Mend</span>
+            <span class="pill">Fortify</span>
+            <span class="pill">API Security</span>
+            <span class="pill">HTTP/HTTPS</span>
+            <span class="pill">Middleware</span>
+            <span class="pill">Input Validation</span>
+            <span class="pill">Error Handling</span>
+            <span class="pill">Logging</span>
+            <span class="pill">xUnit Integration Testing</span>
+            <span class="pill">OpenAPI/Swagger</span>
             <span class="pill">Postman</span>
-            <span class="pill">Unit Testing</span>
-            <span class="pill">Agile/Scrum</span>
-            <span class="pill">Code Reviews</span>
+            <span class="pill">Azure DevOps user stories</span>
+            <span class="pill">requirements refinement</span>
           </div>
         </div>
       </div>
@@ -835,30 +919,19 @@
         <div class="timeline">
           <div class="tl-item">
             <div class="tl-head">
-              <h3>Software Development Engineer 2</h3>
-              <span class="tl-date mono">APR 2026 — PRESENT</span>
+              <h3>Software Development Engineer II</h3>
+              <span class="tl-date mono">AUG 2022 — PRESENT</span>
             </div>
             <p class="tl-company">S&amp;P Global</p>
+            <p class="tl-note">Promoted to SDE II in April 2026</p>
             <ul>
-              <li>Enhance enterprise SaaS applications using React and Python, with a primary focus on frontend development and additional backend contributions.</li>
-              <li>Drive migration of platform repositories from Azure DevOps to GitHub, including repository setup, migration activities, and Jenkins pipeline integration.</li>
-              <li>Perform repository security scans using GitHub tooling; identify exposed secrets and remediate them by moving sensitive credentials to secure Azure DevOps libraries.</li>
-              <li>Contribute to platform security, maintainability, and ongoing feature development through code reviews and technical improvements.</li>
-            </ul>
-          </div>
-          <div class="tl-item">
-            <div class="tl-head">
-              <h3>Software Development Engineer</h3>
-              <span class="tl-date mono">AUG 2022 — MAR 2026</span>
-            </div>
-            <p class="tl-company">S&amp;P Global</p>
-            <ul>
-              <li>Developed enterprise SaaS applications using C#, .NET Core, ASP.NET Core, Entity Framework Core, REST APIs, React, and TypeScript within a microservices and micro-frontend architecture.</li>
-              <li>Built and maintained .NET Core microservices and REST APIs, including legacy-module refactoring, transactional integrity, and global error handling.</li>
-              <li>Improved UI load times by 30–50% across enterprise SaaS modules by optimizing React/TypeScript component lifecycles, reducing redundant API calls, and improving client-side filtering, sorting, and search.</li>
-              <li>Owned quarterly data refresh operations, including execution, monitoring, schema changes, pipeline maintenance, and enhancement of Databricks jobs based on business requirements.</li>
-              <li>Resolved technical debt and security vulnerabilities across frontend and backend components, improving application security and maintainability.</li>
-              <li>Mentored junior engineers and contributed to code reviews and engineering practices.</li>
+              <li>Developed enterprise SaaS features across React/TypeScript microfrontends and .NET Core/Python backend services, including NetZero Highcharts visualizations, company-specific data filtering, and an insurance feature spanning frontend, backend, and database layers.</li>
+              <li>Improved API performance for datasets with millions of company records by implementing server-side pagination and filtering using OFFSET and FETCH NEXT, reducing response time from approximately ~3 seconds to under 1 second (over 65% faster).</li>
+              <li>Built SaaS export-generation workflows, Okta ID-token-claim route-level access control, and .NET Core file upload for Seek with AWS S3 storage and PostgreSQL metadata persistence.</li>
+              <li>Maintained 4 .NET Framework microservices and an API gateway, supporting reliable backend service delivery.</li>
+              <li>Managed quarterly refresh operations for 2 datasets across 3 environments, maintaining Databricks notebooks, resolving Delta Lake schema evolution issues, troubleshooting processing failures, and ensuring on-time delivery.</li>
+              <li>Migrated 4 repositories from Azure DevOps to GitHub while preserving Git history; identified and remediated exposed secrets using GitHub Secret Scanning, Python scripts, and git filter-repo. Strengthened application security by integrating Mend dependency scanning and Fortify SAST into CI pipelines and remediating vulnerable dependencies and application-level findings.</li>
+              <li>Designed 2 Jenkins Declarative pipelines that automated environment-specific configuration and artifact deployments to Amazon S3, AWS Lambda, and Step Functions, with failure handling and email notifications.</li>
             </ul>
           </div>
         </div>
@@ -886,6 +959,10 @@
         <a class="contact-card" href="mailto:dswedaj@gmail.com">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
           dswedaj@gmail.com
+        </a>
+        <a class="contact-card" href="tel:+918329547239">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></span>
+          +91 8329547239
         </a>
         <a class="contact-card" href="https://www.linkedin.com/in/swedaj-deshmukh" target="_blank" rel="noopener">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7.5 10.5v6M7.5 7.5v.01M12 16.5v-3.7c0-1.3 1-2.3 2.3-2.3s2.2 1 2.2 2.3v3.7"/></svg></span>
@@ -928,8 +1005,6 @@
     });
   }, { threshold: 0.12 });
   revealEls.forEach(el => io.observe(el));
-
-  // Smooth active nav link highlight not required; keep minimal.
 </script>
 
 </body>
